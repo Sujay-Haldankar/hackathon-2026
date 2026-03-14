@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IRCTC Cinematic - Search Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a1118",
+                        "accent-blue": "#00f2ff",
+                        "glass-blue": "rgba(16, 28, 45, 0.7)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .glass-card {
+            background: rgba(16, 28, 45, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .saffron-glow {
+            box-shadow: 0 0 15px rgba(236, 91, 19, 0.4);
+        }
+        .aqua-glow {
+            text-shadow: 0 0 8px rgba(0, 242, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-slate-100 min-h-screen">
+<div class="relative flex flex-col w-full min-h-screen">
+<!-- Header -->
+<header class="sticky top-0 z-50 glass-card border-b-0 px-6 lg:px-20 py-3 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<img src="IRCTC-LOGO.jpeg" alt="IRCTC Logo" class="w-12 h-12 object-contain">
+</div>
+<a href="index.html" class="text-xl font-bold text-white transition-colors">
+IRCTC<span class="text-[#00f2ff]">.NEXT</span>
+</a>
+</a>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium" href="#">Trains</a>
+<a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium" href="#">Flights</a>
+<a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium" href="#">Hotels</a>
+<a class="text-slate-300 hover:text-primary transition-colors text-sm font-medium" href="#">Loyalty</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:flex relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="bg-slate-800/50 border-slate-700 rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-primary focus:border-primary w-48 lg:w-64" placeholder="PNR Status..." type="text"/>
+</div>
+<div class="flex gap-3">
+<button class="glass-card p-2 rounded-xl text-slate-300 hover:text-accent-blue transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="glass-card p-2 rounded-xl text-slate-300 hover:text-accent-blue transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow px-6 lg:px-20 py-8">
+<!-- Search Summary Bar -->
+<div class="glass-card rounded-2xl p-4 lg:px-8 mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex flex-wrap items-center gap-4 lg:gap-12">
+<div class="flex flex-col">
+<span class="text-xs uppercase tracking-widest text-slate-500 font-bold">From</span>
+<span class="text-lg font-bold text-slate-100">NDLS (New Delhi)</span>
+</div>
+<div class="text-primary">
+<span class="material-symbols-outlined text-2xl rotate-90 md:rotate-0">swap_horiz</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs uppercase tracking-widest text-slate-500 font-bold">To</span>
+<span class="text-lg font-bold text-slate-100">BCT (Mumbai Central)</span>
+</div>
+<div class="h-8 w-px bg-slate-700 hidden lg:block"></div>
+<div class="flex flex-col">
+<span class="text-xs uppercase tracking-widest text-slate-500 font-bold">Date</span>
+<span class="text-lg font-bold text-slate-100">24 Oct, 2024</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs uppercase tracking-widest text-slate-500 font-bold">Class</span>
+<span class="text-lg font-bold text-slate-100">AC First Class</span>
+</div>
+</div>
+<button class="w-full md:w-auto px-6 py-3 bg-slate-800 border border-slate-700 hover:bg-slate-700 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">edit</span>
+                    Modify Search
+                </button>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Sidebar Filters -->
+<aside class="w-full lg:w-72 flex flex-col gap-6">
+<div class="glass-card rounded-2xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-100">Filters</h3>
+<button class="text-primary text-xs font-bold uppercase tracking-wider">Reset</button>
+</div>
+<!-- Quick Filters -->
+<div class="space-y-6">
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-3">Departure Time</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="bg-slate-800/50 hover:bg-primary/20 p-3 rounded-lg flex flex-col items-center gap-1 border border-slate-700">
+<span class="material-symbols-outlined text-accent-blue">wb_sunny</span>
+<span class="text-[10px] text-slate-300 font-medium">Morning</span>
+</button>
+<button class="bg-primary/20 p-3 rounded-lg flex flex-col items-center gap-1 border border-primary/50">
+<span class="material-symbols-outlined text-primary">wb_twilight</span>
+<span class="text-[10px] text-slate-300 font-medium">Afternoon</span>
+</button>
+<button class="bg-slate-800/50 hover:bg-primary/20 p-3 rounded-lg flex flex-col items-center gap-1 border border-slate-700">
+<span class="material-symbols-outlined text-accent-blue">nights_stay</span>
+<span class="text-[10px] text-slate-300 font-medium">Evening</span>
+</button>
+<button class="bg-slate-800/50 hover:bg-primary/20 p-3 rounded-lg flex flex-col items-center gap-1 border border-slate-700">
+<span class="material-symbols-outlined text-accent-blue">bedtime</span>
+<span class="text-[10px] text-slate-300 font-medium">Night</span>
+</button>
+</div>
+</div>
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-3">Journey Quota</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-3 bg-slate-800/30 rounded-xl cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary bg-slate-900 border-slate-700" name="quota" type="radio"/>
+<span class="text-sm font-medium">General</span>
+</label>
+<label class="flex items-center gap-3 p-3 bg-slate-800/30 rounded-xl cursor-pointer">
+<input class="text-primary focus:ring-primary bg-slate-900 border-slate-700" name="quota" type="radio"/>
+<span class="text-sm font-medium">Tatkal</span>
+</label>
+<label class="flex items-center gap-3 p-3 bg-slate-800/30 rounded-xl cursor-pointer">
+<input class="text-primary focus:ring-primary bg-slate-900 border-slate-700" name="quota" type="radio"/>
+<span class="text-sm font-medium">Ladies</span>
+</label>
+</div>
+</div>
+<div>
+<label class="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-3">Amenities</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3">
+<input checked="" class="rounded text-accent-blue bg-slate-900 border-slate-700" type="checkbox"/>
+<span class="text-sm text-slate-400">Pantry Car</span>
+</label>
+<label class="flex items-center gap-3">
+<input class="rounded text-accent-blue bg-slate-900 border-slate-700" type="checkbox"/>
+<span class="text-sm text-slate-400">On-board Wi-Fi</span>
+</label>
+<label class="flex items-center gap-3">
+<input checked="" class="rounded text-accent-blue bg-slate-900 border-slate-700" type="checkbox"/>
+<span class="text-sm text-slate-400">Bedding Provided</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Train Results Main Area -->
+<div class="flex-1 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<span class="text-slate-400 font-medium">Found <span class="text-accent-blue">14 Trains</span> for your route</span>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Sort By</span>
+<select class="bg-slate-800 border-slate-700 rounded-lg text-sm font-medium py-1 pl-3 pr-8 focus:ring-primary">
+<option>Departure (Earliest)</option>
+<option>Arrival (Earliest)</option>
+<option>Duration (Shortest)</option>
+<option>Price (Lowest)</option>
+</select>
+</div>
+</div>
+<!-- Train Card 1 -->
+<div class="glass-card rounded-3xl overflow-hidden hover:border-primary/50 transition-all group">
+<div class="p-6 md:p-8">
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-6">
+<span class="px-3 py-1 bg-primary/20 text-primary text-[10px] font-bold rounded-full uppercase tracking-tighter">Superfast</span>
+<h4 class="text-xl font-bold text-slate-100 group-hover:text-primary transition-colors">12952 | NEW DELHI RAJDHANI EX</h4>
+</div>
+<div class="flex items-center justify-between max-w-lg">
+<div class="text-center md:text-left">
+<p class="text-2xl font-bold text-slate-100">16:55</p>
+<p class="text-sm font-medium text-slate-400">NDLS, New Delhi</p>
+</div>
+<div class="flex-1 px-8 flex flex-col items-center">
+<p class="text-xs font-bold text-slate-500 mb-1">15h 35m</p>
+<div class="w-full h-px bg-slate-700 relative">
+<span class="material-symbols-outlined text-primary text-lg absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background-dark px-2">train</span>
+</div>
+<p class="text-[10px] font-bold text-slate-600 mt-1">Runs Daily</p>
+</div>
+<div class="text-center md:text-right">
+<p class="text-2xl font-bold text-slate-100">08:30</p>
+<p class="text-sm font-medium text-slate-400">BCT, Mumbai Central</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col justify-between items-end gap-4 min-w-[140px]">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest">From</p>
+<p class="text-2xl font-black text-slate-100 aqua-glow">₹4,720</p>
+</div>
+<button class="w-full bg-primary hover:bg-orange-600 text-white font-black py-4 px-8 rounded-2xl transition-all saffron-glow flex items-center justify-center gap-2 group-hover:scale-105 active:scale-95">
+                                        BOOK NOW
+                                        <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-slate-900/50 p-6 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Availability 1 -->
+<div class="bg-slate-800/40 border border-slate-700 rounded-xl p-4 hover:border-accent-blue/50 cursor-pointer transition-colors relative overflow-hidden group/chip">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-300">AC First Class (1A)</span>
+<span class="text-xs font-bold text-green-500">AVAILABLE-002</span>
+</div>
+<div class="flex justify-between items-end">
+<p class="text-lg font-bold text-slate-100">₹4,720</p>
+<span class="text-[10px] text-slate-500 font-bold uppercase">Confirm Chances: 98%</span>
+</div>
+<div class="absolute inset-0 bg-accent-blue/5 opacity-0 group-hover/chip:opacity-100 transition-opacity"></div>
+</div>
+<!-- Availability 2 -->
+<div class="bg-slate-800/40 border border-slate-700 rounded-xl p-4 hover:border-accent-blue/50 cursor-pointer transition-colors relative overflow-hidden group/chip">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-300">AC 2 Tier (2A)</span>
+<span class="text-xs font-bold text-orange-400">RAC 04 / RAC 02</span>
+</div>
+<div class="flex justify-between items-end">
+<p class="text-lg font-bold text-slate-100">₹2,845</p>
+<span class="text-[10px] text-slate-500 font-bold uppercase">Confirm Chances: 75%</span>
+</div>
+<div class="absolute inset-0 bg-accent-blue/5 opacity-0 group-hover/chip:opacity-100 transition-opacity"></div>
+</div>
+<!-- Availability 3 -->
+<div class="bg-slate-800/40 border border-slate-700 rounded-xl p-4 hover:border-accent-blue/50 cursor-pointer transition-colors relative overflow-hidden group/chip opacity-70">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-300">AC 3 Tier (3A)</span>
+<span class="text-xs font-bold text-red-500">WL 24 / WL 12</span>
+</div>
+<div class="flex justify-between items-end">
+<p class="text-lg font-bold text-slate-100">₹2,025</p>
+<span class="text-[10px] text-slate-500 font-bold uppercase">Confirm Chances: 30%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Train Card 2 -->
+<div class="glass-card rounded-3xl overflow-hidden hover:border-primary/50 transition-all group">
+<div class="p-6 md:p-8">
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-6">
+<span class="px-3 py-1 bg-accent-blue/20 text-accent-blue text-[10px] font-bold rounded-full uppercase tracking-tighter">Duronto</span>
+<h4 class="text-xl font-bold text-slate-100 group-hover:text-primary transition-colors">22210 | NDLS DURONTO EXP</h4>
+</div>
+<div class="flex items-center justify-between max-w-lg">
+<div class="text-center md:text-left">
+<p class="text-2xl font-bold text-slate-100">22:10</p>
+<p class="text-sm font-medium text-slate-400">NDLS, New Delhi</p>
+</div>
+<div class="flex-1 px-8 flex flex-col items-center">
+<p class="text-xs font-bold text-slate-500 mb-1">16h 40m</p>
+<div class="w-full h-px bg-slate-700 relative">
+<span class="material-symbols-outlined text-accent-blue text-lg absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background-dark px-2">train</span>
+</div>
+<p class="text-[10px] font-bold text-slate-600 mt-1">M, W, F</p>
+</div>
+<div class="text-center md:text-right">
+<p class="text-2xl font-bold text-slate-100">14:50</p>
+<p class="text-sm font-medium text-slate-400">BCT, Mumbai Central</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col justify-between items-end gap-4 min-w-[140px]">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest">From</p>
+<p class="text-2xl font-black text-slate-100 aqua-glow">₹2,450</p>
+</div>
+<button class="w-full bg-primary hover:bg-orange-600 text-white font-black py-4 px-8 rounded-2xl transition-all saffron-glow flex items-center justify-center gap-2 group-hover:scale-105 active:scale-95">
+                                        BOOK NOW
+                                        <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-slate-900/50 p-6 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-slate-800/40 border border-slate-700 rounded-xl p-4 hover:border-accent-blue/50 cursor-pointer transition-colors relative overflow-hidden group/chip">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-300">AC 2 Tier (2A)</span>
+<span class="text-xs font-bold text-green-500">AVAILABLE-045</span>
+</div>
+<div class="flex justify-between items-end">
+<p class="text-lg font-bold text-slate-100">₹3,410</p>
+<span class="text-[10px] text-slate-500 font-bold uppercase">Confirm Chances: 99%</span>
+</div>
+</div>
+<div class="bg-slate-800/40 border border-slate-700 rounded-xl p-4 hover:border-accent-blue/50 cursor-pointer transition-colors relative overflow-hidden group/chip">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-300">AC 3 Tier (3A)</span>
+<span class="text-xs font-bold text-green-500">AVAILABLE-122</span>
+</div>
+<div class="flex justify-between items-end">
+<p class="text-lg font-bold text-slate-100">₹2,450</p>
+<span class="text-[10px] text-slate-500 font-bold uppercase">Confirm Chances: 99%</span>
+</div>
+</div>
+<div class="bg-slate-800/40 border border-slate-700 rounded-xl p-4 hover:border-accent-blue/50 cursor-pointer transition-colors relative overflow-hidden group/chip">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold text-slate-300">Sleeper (SL)</span>
+<span class="text-xs font-bold text-red-500">WL 104 / WL 65</span>
+</div>
+<div class="flex justify-between items-end">
+<p class="text-lg font-bold text-slate-100">₹890</p>
+<span class="text-[10px] text-slate-500 font-bold uppercase">Confirm Chances: 12%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Overlay Background -->
+<div class="fixed bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background-dark to-transparent pointer-events-none -z-10"></div>
+</div>
+</body></html>

@@ -1,0 +1,464 @@
+ <!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IRCTC Redesign | Reimagining Rail Travel</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter & Outfit -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'irctc-royal': '#001A33',
+            'irctc-saffron': '#FF9933',
+            'irctc-aqua': '#00F2FF',
+            'irctc-glass': 'rgba(255, 255, 255, 0.08)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'glow-pulse': 'glow 3s infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%, 100%': { opacity: 1 },
+              '50%': { opacity: 0.6 },
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-glass-effects">
+    .glass-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    
+    .text-glow-aqua {
+      text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+    }
+    
+    .gradient-overlay {
+      background: linear-gradient(180deg, rgba(0,26,51,0.4) 0%, rgba(0,26,51,0.95) 100%);
+    }
+
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .service-card:hover img {
+      transform: scale(1.1);
+    }
+    
+    .booking-line {
+      background: linear-gradient(90deg, #FF9933, #00F2FF);
+      height: 2px;
+      width: 0%;
+      transition: width 2s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-irctc-royal font-sans text-white overflow-x-hidden">
+<!-- BEGIN: MainHeader -->
+<header class="fixed w-full z-50 top-0 left-0 glass-card border-b-0 border-white/5 py-4">
+<nav class="container mx-auto px-6 flex justify-between items-center">
+<div class="flex items-center space-x-4">
+<div class="text-2xl font-display font-extrabold tracking-tight">
+<span class="text-white">IRCTC</span><span class="text-irctc-aqua">.</span><span class="text-irctc-aqua">NEXT</span>
+</div>
+</div>
+<div class="hidden md:flex items-center space-x-8 text-sm font-medium uppercase tracking-widest">
+<a class="hover:text-irctc-aqua transition-colors" href="#">Flights</a>
+<a class="hover:text-irctc-aqua transition-colors" href="#">Hotels</a>
+<a class="hover:text-irctc-aqua transition-colors" href="#">E-Catering</a>
+<a class="hover:text-irctc-aqua transition-colors" href="#">Holidays</a>
+</div>
+<div class="flex items-center space-x-6">
+<button class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full transition-all border border-white/20 text-sm">
+          Login
+        </button>
+<button class="bg-irctc-aqua text-irctc-royal font-bold px-6 py-2 rounded-full hover:shadow-[0_0_20px_rgba(0,242,255,0.4)] transition-all text-sm">
+          Register
+        </button>
+</div>
+</nav>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: CinematicHero -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<!-- Background Video/Image Placeholder -->
+<div class="absolute inset-0 z-0">
+<img alt="Vande Bharat High Speed Train" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn-g6p9XsfxR4GEeEeoMk0lfNjUhvtaMeBgjajWDgde62lVPD0SUiI8IlQE1sLgZuc8ZCXd4H45Cw3VPIVaBu4wGqoyOt_SB13x0GhiG5wMaTrFQyWaCeCeqAoSGei9qEtdx2WxjFeukiiQGgYDimM5ijmwwYTZ9Q4nvYudFG2ktG1sSGRiuqUD0g5i69Xyc_288kCzetHhyXEIb_HyqFdp8BujbnorcdAvxxpkvvzDyVFWlAK9MERS1XJUbc8vT7A5JSZnkvdvtaU"/>
+<div class="absolute inset-0 gradient-overlay"></div>
+</div>
+<div class="container mx-auto px-6 relative z-10 text-center">
+<div class="mb-6 animate-fade-in">
+<span class="text-irctc-saffron font-display font-semibold tracking-widest uppercase mb-4 block">Future of Indian Railways</span>
+<h1 class="text-5xl md:text-8xl font-display font-black leading-tight mb-8">Connecting India, <br/> <span class="text-glow-aqua text-irctc-aqua italic">one journey at a time</span></h1>
+</div>
+<!-- Booking Widget -->
+<div class="flex flex-col md:flex-row gap-6 justify-center max-w-6xl mx-auto translate-y-8">
+<!-- PNR Status Button -->
+<a class="glass-card flex-1 p-8 rounded-3xl flex flex-col items-center gap-4 group hover:border-irctc-saffron/50 transition-all duration-500 hover:shadow-[0_0_40px_rgba(255,153,51,0.2)] cursor-pointer" href="pnrstatus.html">
+
+<div class="w-16 h-16 bg-irctc-saffron/1 rounded-2xl flex items-center justify-center text-irctc-saffron group-hover:scale-110 transition-transform duration-500">
+
+<img src="pnr-status.jpeg" alt="PNR Status" class="w-60 h-60 object-contain">
+
+</div>
+
+<div class="text-center">
+<h3 class="text-xl font-display font-bold text-white">PNR Status</h3>
+<p class="text-xs text-white/50 mt-1 uppercase tracking-widest">Check confirmation</p>
+</div>
+
+</a>
+<!-- Live Tracking Button -->
+<a class="glass-card flex-1 p-8 rounded-3xl flex flex-col items-center gap-4 group hover:border-irctc-aqua/50 transition-all duration-500 hover:shadow-[0_0_40px_rgba(0,242,255,0.2)]" href="livetraintracking.html">
+
+<div class="w-16 h-16 bg-irctc-aqua/10 rounded-2xl flex items-center justify-center text-irctc-aqua group-hover:scale-110 transition-transform duration-500">
+
+<img src="live-train.jpeg" alt="Live Tracking" class="w-20 h-20 object-contain brightness-100 invert">
+
+</div>
+
+<div class="text-center">
+<h3 class="text-xl font-display font-bold text-white">Live Train Tracking</h3>
+<p class="text-xs text-white/50 mt-1 uppercase tracking-widest">Real-time telemetry</p>
+</div>
+
+</a>
+<!-- Ticket Booking Button -->
+<a class="glass-card flex-1 p-8 rounded-3xl flex flex-col items-center gap-4 group hover:border-white/40 transition-all duration-500 hover:shadow-[0_0_40px_rgba(255,255,255,0.1)]" href="ticketbooking.html">
+
+<div class="w-16 h-16 bg-white/1 rounded-2xl flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-500">
+
+<img src="ticket-booking.jpeg" alt="Ticket Booking" class="w-50 h-50 object-contain">
+
+</div>
+
+<div class="text-center">
+<h3 class="text-xl font-display font-bold text-white">Ticket Booking</h3>
+<p class="text-xs text-white/50 mt-1 uppercase tracking-widest">Plan your journey</p>
+</div>
+
+</a>
+</section>
+<!-- END: CinematicHero -->
+<!-- BEGIN: InteractiveServices -->
+<section class="py-24 bg-irctc-royal relative overflow-hidden">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16">
+<div>
+<h2 class="text-4xl font-display font-bold">Priority Services</h2>
+<p class="text-white/60 mt-2">Everything you need for your journey, one click away.</p>
+</div>
+<a class="text-irctc-aqua font-semibold border-b border-irctc-aqua/30 pb-1 hover:border-irctc-aqua transition-all" href="#">View All Services</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Service Card 1 -->
+<div class="service-card group cursor-pointer relative rounded-3xl overflow-hidden aspect-[4/5]">
+<img alt="Ticket Booking" class="w-full h-full object-cover transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW_UzCOQNABHxSIu_iAlFaLiGTURjF1tHWkDXu26NPAVkUBK-TmYbxMu9aUnxSe-cLpCo1s3tm28bi41LQqOaVMnA6FUfD-BCx2Re6taQ0Dmvf-EO84cEnU87lsx7c-Da9ORE74W5k3nOjMRZzxwPAnu0rcArhM_OGetTau8b_ltBFdpB9TeVdfzsEYZRz22HV5QtWQq5y4M7zNohOB-Ka-Ai4WII6_UEMIAAyt6SNpNtDP8nSiirbLB-kxgQvi9WGS64mRsj0NbdM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8">
+<div class="w-12 h-12 bg-irctc-saffron rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<svg class="w-6 h-6 text-irctc-royal" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-2xl font-bold mb-2">Book Tickets</h3>
+<p class="text-sm text-white/60">Paperless booking with instant confirmation.</p>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="service-card group cursor-pointer relative rounded-3xl overflow-hidden aspect-[4/5]">
+<img alt="Track Train" class="w-full h-full object-cover transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn1w3ksGERKv6zDlivQ0XRwqm0tAAXcdUltxd5um8Bd0lZroEPmVVJ3y-6TapnMERwySJRSywxL4iCza0mZR2yXNLOyJAiyVpz7yiJuaYSJy_LZgE25Nfcf4GhccZ2dLsdbmUVZTOVK2fAxkGiiAl3FO6Q60fpAOOT16LgH2nGhCHjOU9VmOhcNQro_1WF6xW0mB0SBp4eeSEaNPlz5QWZJtZiPR1V5Pp3x3q20_PnfFpCy-3ydPHaTYeaZC79XDvTIAn-bjneJccr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8">
+<div class="w-12 h-12 bg-irctc-aqua rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<svg class="w-6 h-6 text-irctc-royal" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-2xl font-bold mb-2">Live Status</h3>
+<p class="text-sm text-white/60">Real-time GPS tracking for every active train.</p>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="service-card group cursor-pointer relative rounded-3xl overflow-hidden aspect-[4/5]">
+<img alt="E-Catering" class="w-full h-full object-cover transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPJV_dvif3_p642PiLfktsw30_Fw43aN6s9OaKdKpL71EFr5Q0aioMD0UhWSxjLU3uVi2j8B8_QvYqWk23L58veCJqThm4I2nTCfW8vaocQSKxE293dhveaWji8NFBSAHnw-JuGm0FQcz8GUqLzJWbb7gbKKQctGnKpgal9qArbi2nQy0kCu-rl7WCgY4MgtqtDxVm3uFbtNxJtm0LRgBBrVZcayIecLdDdsi5n5MtvxjvnrleAgnPLKdnzEqZxxsS5vK1mmp6hGbk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8">
+<div class="w-12 h-12 bg-emerald-400 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<svg class="w-6 h-6 text-irctc-royal" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.75 15.75V18m-3-3V18m-3-3V18M4.5 3.5v7a3 3 0 003 3h9a3 3 0 003-3v-7M18 19.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm-6 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm-6 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-2xl font-bold mb-2">E-Catering</h3>
+<p class="text-sm text-white/60">Order gourmet meals delivered to your seat.</p>
+</div>
+</div>
+<!-- Service Card 4 -->
+<div class="service-card group cursor-pointer relative rounded-3xl overflow-hidden aspect-[4/5]">
+<img alt="Hotels" class="w-full h-full object-cover transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBJb5i757BnLcvPKZMRr_70zQUbOoeRSYFRpAAxU8ohVJqgc8KoySMYkS0g308EZe7cS0RBMxsg4DO6RBO6lJ8cfQMGZYQG5VU14wAEUYiPj72QFG1ZWf6oJDuZKwHbjcyy_mDblT1e3yvtpqNu_0hMHeE3O0ae-dgNygX4D_4_0HZjRu9rk5lqi5vX_0jCQY1yFpx2Lz52TZgPCITUu-tSfhj1-wXtDqi5JuxpHkmZxGLMK4t7pXgsqUVdMgXC9NCEiJHrpVsMRIv"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-8">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<svg class="w-6 h-6 text-irctc-royal" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-3h.75m-.75 3h.75m3-3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-2xl font-bold mb-2">Hotels</h3>
+<p class="text-sm text-white/60">Curated stays at railway-partnered prices.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: InteractiveServices -->
+<!-- BEGIN: SimplifiedBookingStory -->
+<section class="py-24 bg-slate-900/50">
+<div class="container mx-auto px-6">
+<h2 class="text-3xl font-display font-bold text-center mb-20 uppercase tracking-widest">A Seamless Digital Journey</h2>
+<div class="relative max-w-6xl mx-auto">
+<!-- Progress Line Background -->
+<div class="absolute top-[40%] left-0 w-full h-[2px] bg-white/10 -z-10"></div>
+<div class="booking-line absolute top-[40%] left-0 -z-10" id="booking-progress-line"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 text-center">
+<div class="space-y-6">
+<div class="w-20 h-20 bg-irctc-royal border-4 border-irctc-saffron rounded-full mx-auto flex items-center justify-center text-2xl font-bold shadow-[0_0_20px_rgba(255,153,51,0.3)]">1</div>
+<h4 class="font-bold text-xl">Search</h4>
+<div class="glass-card p-4 rounded-xl text-sm text-white/60">AI-powered suggestions based on history.</div>
+</div>
+<div class="space-y-6">
+<div class="w-20 h-20 bg-irctc-royal border-4 border-irctc-aqua rounded-full mx-auto flex items-center justify-center text-2xl font-bold">2</div>
+<h4 class="font-bold text-xl">Select</h4>
+<div class="glass-card p-4 rounded-xl text-sm text-white/60">Live availability &amp; heatmap visualization.</div>
+</div>
+<div class="space-y-6">
+<div class="w-20 h-20 bg-irctc-royal border-4 border-irctc-aqua rounded-full mx-auto flex items-center justify-center text-2xl font-bold">3</div>
+<h4 class="font-bold text-xl">Pay</h4>
+<div class="glass-card p-4 rounded-xl text-sm text-white/60">Secure, one-tap UPI &amp; Card payments.</div>
+</div>
+<div class="space-y-6">
+<div class="w-20 h-20 bg-irctc-royal border-4 border-irctc-aqua rounded-full mx-auto flex items-center justify-center text-2xl font-bold">4</div>
+<h4 class="font-bold text-xl">Travel</h4>
+<div class="glass-card p-4 rounded-xl text-sm text-white/60">QR Code Ticket ready on your smartphone.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: SimplifiedBookingStory -->
+<!-- BEGIN: InnovationShowcase -->
+<section class="py-24 relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<img alt="Tech Map" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtwCq-3OOSPMi4ByHngYnHKz0xhaO0qcQaSLDIBX7k7MAbI5I0mSSnQn5UD8aU5OUtTiKrNO8MxyLdAtl4AVEvFOeq2ufWyM8j9HC5ogIzbVhwUqjBGDcPb2RQrLJNxv4bbqNvLTukkHmbHk-yqM7SFVmfMLAZrBz8vfJ0nxzbe8vVd2URNTKRtehMTiqdmiYHHIpW0FDGdwHpkvx19xxSSYF48Nbji0HpKk6sL0zMVPyCXT6sieIoqnJahhIAxnLvjVs21VL4rt1g"/>
+</div>
+<div class="container mx-auto px-6 relative z-10">
+<div class="text-center mb-16">
+<h2 class="text-4xl md:text-5xl font-display font-black mb-4">Innovation for You</h2>
+<div class="w-24 h-1 bg-irctc-aqua mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="glass-card p-10 rounded-3xl hover:border-irctc-aqua/50 transition-all group">
+<div class="text-irctc-aqua mb-6 group-hover:animate-bounce">
+<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-2xl font-bold mb-4">AI Travel Assistant</h3>
+<p class="text-white/60">Predictive PNR confirmation and automated refund handling powered by Bharat-AI.</p>
+</div>
+<div class="glass-card p-10 rounded-3xl hover:border-irctc-aqua/50 transition-all group">
+<div class="text-irctc-saffron mb-6 group-hover:animate-bounce">
+<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-1.333-1.079 3.75 3.75 0 002.763 5.000z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-2xl font-bold mb-4">Seat Heatmaps</h3>
+<p class="text-white/60">Visual coaching layouts showing real-time occupancy and preferred seat density.</p>
+</div>
+<div class="glass-card p-10 rounded-3xl hover:border-irctc-aqua/50 transition-all group">
+<div class="text-emerald-400 mb-6 group-hover:animate-bounce">
+<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.998 5.998 0 00-5.484-5.83l-.058-.006a5.998 5.998 0 00-5.484 5.83m11.026 1.026a10.94 10.94 0 01-11.026 0m11.026-1.026a11.026 11.026 0 00-11.026 0m11.026 0l-.01.03m-11.016-1.03l.01-.03m11.016 1.03c.025-.219.037-.441.037-.666l-.001-.031a3 3 0 00-4.682-2.72 9.095 9.095 0 003.741.479z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-2xl font-bold mb-4">Crowd Indicator</h3>
+<p class="text-white/60">Check station and platform crowd density before you even arrive at the terminal.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: InnovationShowcase -->
+<!-- BEGIN: ImpactMetrics -->
+<section class="parallax-bg py-32 relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDXt4_o_mP4BMNgNQFwkA0aG5XWJmkcb7krJ2-yfGyYXjOUvsd91ygCm2szIt0B8rez931L6WCYUB-gIkje8s7pKse3sGLbG__axd2HXFjVHjnqo7PNiyypwO-JeOycw6MTAvXwR-qrJSPhb8xWoMIMw3ZXz0EjWLLYVIyMs_7kihXSYV5FNZD9IWWEj_IMU2ZCJovCY4pPfAFuy8_fp6M96xlMKuFbE1AIfbkYaUIUwNnj9yWvUjnKVVCPY9dbX6ZmVmWbC3X3Gf6X');">
+<div class="absolute inset-0 bg-irctc-royal/80"></div>
+<div class="container mx-auto px-6 relative z-10">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+<div>
+<span class="text-5xl md:text-6xl font-black text-irctc-aqua block mb-2">25M+</span>
+<span class="text-sm uppercase tracking-widest text-white/70">Daily Commuters</span>
+</div>
+<div>
+<span class="text-5xl md:text-6xl font-black text-irctc-saffron block mb-2">99.9%</span>
+<span class="text-sm uppercase tracking-widest text-white/70">Uptime Reliability</span>
+</div>
+<div>
+<span class="text-5xl md:text-6xl font-black text-white block mb-2">0</span>
+<span class="text-sm uppercase tracking-widest text-white/70">Paper Wasted</span>
+</div>
+<div>
+<span class="text-5xl md:text-6xl font-black text-irctc-aqua block mb-2">15s</span>
+<span class="text-sm uppercase tracking-widest text-white/70">Avg. Booking Time</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ImpactMetrics -->
+<!-- BEGIN: AccessibilitySection -->
+<section class="py-24 bg-white text-irctc-royal">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2">
+<img alt="Inclusive Travel" class="rounded-3xl shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQAVECMLzowE65fU2baSXBZqnyCe-ETIqLGM7X71kY40kzdkrGGPPDRlagoMdXjnGNRaY-a5ER5GdQME2HJYlO_-8y0YQjUIlv0qkOSPttPMzlL6iVT1vtYVzlaK7u0FGWOTrTBZmrMSyvYzgig_ISAKHZuC_y0xCHq_aoWwYQjg5ysK8jfrCzM5aBhHwLEEZ9CegJH_7iyKB2pj7EfMCK0oYd6HMHS0roLXv5LWpgTh2B37JBw5CVkp3FEW2PfWDK-dQ9adKeBABc"/>
+</div>
+<div class="w-full md:w-1/2 space-y-6">
+<h2 class="text-4xl font-display font-black leading-tight">Empowering Every Indian, <br/><span class="text-irctc-saffron">Without Barriers.</span></h2>
+<p class="text-lg text-slate-600">Our commitment to Digital India means ensuring technology works for everyone. From rural voice-bookings to elderly-friendly interfaces.</p>
+<div class="space-y-4">
+<div class="flex items-start space-x-4">
+<div class="p-2 bg-irctc-royal text-white rounded-lg">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h4 class="font-bold">Voice-Guided Booking</h4>
+<p class="text-sm text-slate-500">Available in 12 regional languages for effortless navigation.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="p-2 bg-irctc-royal text-white rounded-lg">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h4 class="font-bold">Simple Mode</h4>
+<p class="text-sm text-slate-500">High-contrast, large-text UI designed for senior citizens.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: AccessibilitySection -->
+<!-- BEGIN: PremiumFooter -->
+<footer class="bg-irctc-royal py-20 border-t border-white/10 relative">
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 md:col-span-1">
+<div class="text-3xl font-display font-black mb-6">
+            IRCTC<span class="text-irctc-aqua">.</span>
+</div>
+<p class="text-white/50 text-sm leading-relaxed mb-8">
+            An ISO 9001:2015 certified company. Leading the digital transformation of Indian Railways.
+          </p>
+<div class="flex space-x-4">
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-irctc-aqua transition-colors" href="#">
+<img alt="FB" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpyMvgK4H-hRFXZJPNY1rwsCBrrjBsM29ofHgmnysYrbB29RLaUQWdlfnyWXJdxiPvqPhm9kjAuyljTJ3nI9w4s7kzmBgP6aNFH3t7pyk9W3OH7cQIWthIsS_AJ6aREcp0l6cYtg7GHukx2tsMoklNXLn_ZRtQiE7I4t5UFyft9Vo3OUCL7iJYotao2RCP7AQT3pJnB4axNvAR0-5EU4vP9EhoBrGEQ1HvSMmqxOw15o0xY5qAtUt-b5c61z1AiKUkLW_OjzH_azUj"/>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-irctc-aqua transition-colors" href="#">
+<img alt="X" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLoYkSFpnw8Kbj8er16C0xi6roYZjQBes7g5Txo-SAqHtiJSc3-OWHW8My50BcimrOgBRaHifFO3TwMyhRVDSXBwmrwUPqfYfKibaMwLkzMsLrPNLkjlnH-e2abxaWYaWgpwn5-ScsvNt0QLRrK1PjPKSJtb3LxQ1GXlYTbk0X1-GKKZzbUdakxYT8u77kKLW6QKTAw5qgv99krGbKxCJKzuu44nM8ptR8BZyHBc99XC8pDh_qlRCH93JlY0g81dOSYPQKAVw8z6HK"/>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-irctc-aqua transition-colors" href="#">
+<img alt="IN" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClzz97mr5bQmb-bEEK-zVpOKh51qRFsUF5wZySzTasHhqCwLwH1dO9H0JTIu13aqdgK5VtPsxApdvRnExk-UIXuiAxsekLPH_qW6L65R-UStOZ_cftOGBc2wxc6VA-5ae3gQLTf06sBWn3ZcC1iQ2IZY4YZI-Vf5BmvnFXJwZu6MDCinANGjXuq9njRF-ara3E_VtrUOQGNsclyr7ziu03YX-0eLfi4wfq6eWMmwTbAvuuOau8Ehwez80Z5P-fKPrSI6Wk-i9AQUV_"/>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-irctc-saffron uppercase tracking-widest text-xs">Services</h4>
+<ul class="space-y-4 text-white/60 text-sm">
+<li><a class="hover:text-white transition-colors" href="#">Ticket Booking</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Train Schedule</a></li>
+<li><a class="hover:text-white transition-colors" href="#">PNR Status</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Cancel Ticket</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-irctc-saffron uppercase tracking-widest text-xs">Help &amp; Support</h4>
+<ul class="space-y-4 text-white/60 text-sm">
+<li><a class="hover:text-white transition-colors" href="#">24/7 Helpline</a></li>
+<li><a class="hover:text-white transition-colors" href="#">FAQ</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Complaints</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Safe Travel Tips</a></li>
+</ul>
+</div>
+<div class="glass-card p-6 rounded-2xl">
+<h4 class="font-bold mb-4 text-xs uppercase tracking-widest">Emergency Helpline</h4>
+<p class="text-2xl font-black text-irctc-aqua mb-2">139</p>
+<p class="text-xs text-white/40">Dial for security, medical assistance, or train enquiry.</p>
+</div>
+</div>
+<div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-white/30 uppercase tracking-[0.2em]">
+<p>© 2026 IRCTC. All Rights Reserved.</p>
+<div class="flex items-center space-x-8 mt-4 md:mt-0">
+<img alt="Digital India" class="h-8 brightness-0 invert opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARt3G5uL47uEWIGK_CcBjZiXpCHGoLuNf3wHD35PiAEezIfystt4sdID9A85mYdUxVOnWgbBtlzMTelHI1AQlY0h58v4pOUMey69l1MRiLBVRfWwC_3XmkLoia09az0o1qT8Ldd6xsX2JtweeHsROzIWznYlukWmwYRi_Yw_BLPZsg_3q8wANb1weC0Zu5YliF3e4ChJ0chpdrbzQQHW7mQr3bT3NrFpvf2L32QMnkKQOW2kmjqHdZq5zr9bzrWIVNm16-6TLDXmpP"/>
+<span>Government of India</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: PremiumFooter -->
+<!-- Floating Chatbot -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-irctc-aqua text-irctc-royal rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(0,242,255,0.4)] hover:scale-110 transition-transform z-50 animate-float" data-purpose="chat-button">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12.375m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-1.154-.63c0-1.01.27-1.937.742-2.731C3.391 16.241 2.25 14.242 2.25 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<script data-purpose="scroll-animations">
+    // Simple intersection observer for progress line and fade-ins
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        threshold: 0.5
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (entry.target.id === 'booking-progress-line') {
+              entry.target.style.width = '100%';
+            }
+          }
+        });
+      }, observerOptions);
+
+      const progressLine = document.getElementById('booking-progress-line');
+      if (progressLine) observer.observe(progressLine);
+    });
+  </script>
+</body></html>

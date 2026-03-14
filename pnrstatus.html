@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PNR Status | IRCTC Cinematic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff6b00", // Saffron accent
+                        "secondary": "#00f2ff", // Aqua accent
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a192f", // Deep Royal Blue
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "heading": ["Montserrat", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .saffron-glow {
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
+        }
+        .aqua-glow {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+        .bg-mesh {
+            background-image: radial-gradient(at 0% 0%, rgba(255, 107, 0, 0.1) 0, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(0, 242, 255, 0.1) 0, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen selection:bg-primary/30">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 w-full glass-panel border-b border-white/10 px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-10">
+<div class="flex items-center gap-3">
+
+<img src="IRCTC-LOGO.jpeg" alt="IRCTC Logo" class="w-12 h-12 object-contain translate-x-8 translate-y+2">
+</div>
+<h1 class="text-xl font-black tracking-tight text-white uppercase solid">IRCTC<span class="text-secondary">.NEXT</span></h1>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-sm font-semibold text-primary" href="#">Trains</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Buses</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Hotels</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">PNR</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-white/5 border border-white/10 rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none w-64" placeholder="Search trains..." type="text"/>
+</div>
+<button class="p-2 hover:bg-white/10 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full"></span>
+</button>
+<div class="size-9 rounded-full border-2 border-secondary overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQQ6MNennSY3tq6eKS_sBNbaPvGg07GQYJNtqrbVygRc2lhkNTWuSsUD_xLIzqL0H1FuHolVvBrdgMDQYW7NbGIYyyNE7un8At4oUYMj0vR0ZtGxq0qwtdeJKP_XP63PgNkhSDZiTWOG7Bsv1bWnxjhjVxXuf_eB-qNA4llg-gqmmKeAaRTkUDoyF-jsCd8XeM_C7X-YgKu6dpNZgpWBuY0DIpX259rM2bjPh_XR6Ip4PYf28ZcKi8j2IK79y72VROtB6qj_HSJ_rt"/>
+</div>
+</div>
+</nav>
+<!-- Main Hero Section -->
+<main class="relative flex flex-col items-center justify-center pt-20 pb-32 px-4 overflow-hidden bg-mesh">
+<div class="absolute inset-0 z-0 opacity-20 pointer-events-none" data-alt="Subtle carbon fiber texture pattern" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAs5FC-uiKKXMvt4EqMeec0Jr6CKrr5Q-3qpOjdfR7bi0aCYhZOalSNIb1oSYu_ZJsM6wv770GydUIOy4L9zYP5i5qyDXsIoxDDTUfI8a2s3AF8JkkWa_H3zgEMe3N2xcRSCdsJrAQdhOQQG8zMasgOnE5cuTg3E9Ez2vyb9G5ysJLzFSMKbrbdECU-9WM7SkqDNr0pyqM6CR0SMNnRuc-Bw2u28tJ8aUA5Cg8VVTZ2UID5_CSDUrosPHs_0vFLBHeRF3nIBW__WA3k');"></div>
+<!-- PNR Card -->
+<div class="relative z-10 w-full max-w-2xl glass-panel rounded-3xl p-8 md:p-12 shadow-2xl border border-white/20">
+<div class="text-center mb-10">
+<span class="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-widest uppercase mb-4">Real-time Tracking</span>
+<h2 class="text-4xl md:text-5xl font-black mb-4 tracking-tight font-heading uppercase">PNR <span class="text-secondary aqua-glow">STATUS</span></h2>
+<p class="text-slate-400 max-w-md mx-auto">Get instant AI-powered predictions, berth positions, and platform details for your journey.</p>
+</div>
+<div class="space-y-6">
+<div class="relative group">
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 ml-4">10-Digit PNR Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-secondary text-2xl">confirmation_number</span>
+<input class="w-full bg-black/40 border-2 border-white/10 rounded-2xl py-5 pl-14 pr-6 text-xl font-mono tracking-[0.5em] text-white focus:border-primary focus:ring-0 transition-all placeholder:text-slate-600 placeholder:tracking-normal placeholder:font-sans" placeholder="Ex: 4256897123" type="text"/>
+</div>
+</div>
+<button class="w-full py-5 bg-gradient-to-r from-primary to-[#ff8c00] hover:from-[#ff8c00] hover:to-primary text-white font-black text-lg rounded-2xl transition-all saffron-glow flex items-center justify-center gap-3 transform hover:scale-[1.02] active:scale-95 uppercase tracking-widest">
+<span class="material-symbols-outlined font-bold">search_check</span>
+                    CHECK STATUS
+                </button>
+</div>
+<div class="mt-8 flex flex-wrap justify-center gap-6 text-xs font-semibold text-slate-500">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">bolt</span>
+                    AI PREDICTION ACTIVE
+                </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">verified_user</span>
+                    SECURE GOVT GATEWAY
+                </div>
+</div>
+</div>
+<!-- Floating Decorative Elements -->
+<div class="absolute top-1/4 left-10 size-64 bg-primary/10 blur-[100px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-1/4 right-10 size-64 bg-secondary/10 blur-[100px] rounded-full pointer-events-none"></div>
+</main>
+<!-- Features Grid -->
+<section class="max-w-7xl mx-auto px-6 -mt-16 relative z-20 pb-20">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- AI PNR Prediction -->
+<div class="glass-panel p-8 rounded-2xl border-t-2 border-primary/50 hover:bg-white/5 transition-all group">
+<div class="size-14 rounded-xl bg-primary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">psychology</span>
+</div>
+<h3 class="text-xl font-bold mb-3">AI PNR Prediction</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Advanced machine learning algorithms to predict your waitlist confirmation chances with 98.5% accuracy.</p>
+</div>
+<!-- Instant Refund -->
+<div class="glass-panel p-8 rounded-2xl border-t-2 border-secondary/50 hover:bg-white/5 transition-all group">
+<div class="size-14 rounded-xl bg-secondary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-3xl">currency_rupee</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Instant Refund Tracking</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Real-time status of your ticket cancellation refunds. Most refunds processed within 30 minutes to your source account.</p>
+</div>
+<!-- Travel Assistance -->
+<div class="glass-panel p-8 rounded-2xl border-t-2 border-white/30 hover:bg-white/5 transition-all group">
+<div class="size-14 rounded-xl bg-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-3xl">support_agent</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Automated Assistance</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Get 24/7 automated support for meal bookings, wheelchair assistance, and station porter services at your fingertips.</p>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="border-t border-white/5 bg-black/40 backdrop-blur-md pt-16 pb-8">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<div class="size-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">train</span>
+</div>
+<h2 class="text-xl font-black tracking-tight text-white uppercase">IRCTC <span class="text-secondary">Cinematic</span></h2>
+</div>
+<p class="text-slate-500 max-w-md mb-6">Experience the future of Indian Railways. Premium travel planning with AI-driven insights and cinematic user experiences.</p>
+<div class="flex gap-4">
+<a class="size-10 rounded-full glass-panel flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">social_leaderboard</span>
+</a>
+<a class="size-10 rounded-full glass-panel flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6">Quick Links</h4>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">About IRCTC</a></li>
+<li><a class="hover:text-primary" href="#">Track Your Train</a></li>
+<li><a class="hover:text-primary" href="#">Station Alarms</a></li>
+<li><a class="hover:text-primary" href="#">Refund Rules</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6">Support</h4>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">Help Center</a></li>
+<li><a class="hover:text-primary" href="#">Contact Us</a></li>
+<li><a class="hover:text-primary" href="#">Feedback</a></li>
+<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-slate-600 text-xs">© 2024 IRCTC Cinematic. An initiative by Ministry of Railways.</p>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 grayscale opacity-50">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span class="text-[10px] font-bold tracking-widest uppercase">Digital India</span>
+</div>
+<div class="flex items-center gap-2 grayscale opacity-50">
+<span class="material-symbols-outlined text-sm">shield</span>
+<span class="text-[10px] font-bold tracking-widest uppercase">SSL Secured</span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
